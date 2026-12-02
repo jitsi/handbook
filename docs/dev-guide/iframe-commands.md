@@ -168,6 +168,8 @@ api.executeCommand('toggleChat');
 
 Hide or show the raised hand.
 
+A visitor raises the hand to ask to join the main room. The moderators receive the [`visitorPromotionRequested`](dev-guide-iframe-events#visitorpromotionrequested) event.
+
 No arguments are required.
 
 ```javascript
@@ -582,6 +584,46 @@ Rejects the participant with the given ID from moderation of the given media typ
 api.executeCommand('rejectParticipant',
     participantId: String,
     mediaType: String // can be 'audio' (default) or 'video'
+);
+```
+
+### approveVisitor
+
+Admits the visitor with the given ID to the main room, when the visitor has a pending request to join it.
+The command is ignored when there is no pending request from that visitor.
+
+This command can only be executed by the meeting moderator.
+
+```javascript
+api.executeCommand('approveVisitor',
+    id: String // The id from the visitorPromotionRequested event or from getVisitorPromotionRequests().
+);
+```
+
+### rejectVisitor
+
+Rejects the pending request of the visitor with the given ID to join the main room.
+The command is ignored when there is no pending request from that visitor.
+
+This command can only be executed by the meeting moderator.
+
+```javascript
+api.executeCommand('rejectVisitor',
+    id: String // The id from the visitorPromotionRequested event or from getVisitorPromotionRequests().
+);
+```
+
+### demoteToVisitor
+
+Moves a participant from the main room to the visitors.
+With no ID, or with the ID of the local participant, the local participant leaves the main room and rejoins as a visitor. Every participant can do this.
+With the ID of another participant, the moderator moves that participant to the visitors. Only the meeting moderator can do this.
+
+The meeting must support visitors.
+
+```javascript
+api.executeCommand('demoteToVisitor',
+    participantId: String // Optional. The ID of the participant to move. Defaults to the local participant.
 );
 ```
 

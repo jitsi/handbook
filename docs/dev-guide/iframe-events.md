@@ -623,6 +623,28 @@ Provides event notifications about participants rejections for moderation.
 }
 ```
 
+### visitorPromotionRequested
+
+Provides event notifications when a visitor raises the hand to ask to join the main room. Only moderators receive this event.
+Answer the request with the `approveVisitor` or `rejectVisitor` command.
+
+```javascript
+{
+    id: string, // The ID of the visitor, an opaque string. Pass it unchanged to approveVisitor or rejectVisitor.
+    displayName: string // The display name of the visitor.
+}
+```
+
+### visitorPromotionRequestCleared
+
+Provides event notifications when the request of a visitor to join the main room is no longer pending: the visitor lowered the hand, or the local moderator answered the request.
+
+```javascript
+{
+    id: string // The ID of the visitor, as in the visitorPromotionRequested event.
+}
+```
+
 ### notificationTriggered
 
 Provides event notifications when an application notification occurs.

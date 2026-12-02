@@ -564,6 +564,19 @@ api.isParticipantForceMuted(participantId, mediaType).then(isForceMuted => {
 });
 ```
 
+### getVisitorPromotionRequests
+
+Returns a Promise which resolves with the array of pending requests of visitors to join the main room.
+Only moderators receive the requests, the array is empty for other participants.
+Pass the `id` of a request to the `approveVisitor` or `rejectVisitor` command to answer it.
+
+```javascript
+api.getVisitorPromotionRequests().then(requests => {
+    // [{ id: string, displayName: string }]
+    ...
+});
+```
+
 ### isParticipantsPaneOpen
 
 Returns a Promise which resolves with the current participants pane state.

@@ -177,8 +177,13 @@ If you are already running Nginx on port 443 on the same machine, turnserver con
 
 ```bash
 # jitsi-meet installation
-sudo apt install jitsi-meet
+sudo apt install jitsi-meet luarocks-
 ```
+
+_Note_: The trailing `luarocks-` tells apt not to install `luarocks`, which the Prosody package recommends.
+On the supported distributions `luarocks` pulls in Lua 5.1, which then becomes the default `lua`, and Prosody refuses to start with
+"Prosody is no longer compatible with Lua 5.1". If that already happened, run `sudo apt purge luarocks lua5.1` and then
+`sudo apt install -f`.
 
 **SSL/TLS certificate generation:**
 You will be asked about SSL/TLS certificate generation. 

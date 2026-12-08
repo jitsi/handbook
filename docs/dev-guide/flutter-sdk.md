@@ -72,7 +72,8 @@ pod 'JitsiMeetSDK', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-m
 ```
 
 Replace `13.4.0` with the `JitsiMeetSDK` version that your plugin version needs. The plugin README shows the line for its current release.
-Then run `pod update JitsiMeetSDK jitsi_meet_flutter_sdk` from the `ios` directory.
+For a new setup, run `pod install` from the `ios` directory.
+If you upgrade from an earlier plugin version, run `pod update JitsiMeetSDK jitsi_meet_flutter_sdk` instead.
 
 The plugin requests camera and microphone access, make sure to include the required entries for `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` in your `Info.plist` file from the `ios/Runner` directory.
 

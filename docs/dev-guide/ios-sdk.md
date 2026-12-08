@@ -49,7 +49,7 @@ In Xcode:
 1. Select **File > Add Package Dependencies…**.
 2. Enter this URL: `https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git`.
 3. Set **Dependency Rule** to **Exact Version** and enter the tag.
-4. Add the product to your app target.
+4. Add only the product that matches the tag to your app target: `JitsiMeetSDK` for `X.Y.Z`, `JitsiMeetSDKLite` for `X.Y.Z-lite`.
 
 In a `Package.swift` file, set the iOS platform to 15.1 or later, and add the package and the product:
 
@@ -77,8 +77,11 @@ To upgrade, change the exact version to the new tag.
 SwiftPM also adds the WebRTC dependency of the SDK, and the Giphy dependency for the full SDK.
 
 Do not use a version range, for example `from: "13.4.0"` or **Up to Next Major Version**.
-Both products come from the same package, and SwiftPM sorts `13.4.0-lite` before `13.4.0`.
-So a version range never selects a `-lite` tag.
+Both products come from the same package, and SwiftPM treats a `-lite` tag as a pre-release version.
+So a version range selects only full tags.
+A full tag also has the `JitsiMeetSDKLite` product, but its Lite build can be from the previous release.
+For example, tag `13.4.0` contains the Lite build of `13.3.4`.
+With a version range, `JitsiMeetSDKLite` is then an old build, and SwiftPM shows no error.
 
 ### Using CocoaPods
 

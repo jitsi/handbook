@@ -111,6 +111,10 @@ For the Lite SDK, use `JitsiMeetSDKLite` and the matching `-lite` tag:
 pod 'JitsiMeetSDKLite', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0-lite/JitsiMeetSDKLite.podspec'
 ```
 
+The SDK podspec depends on `JitsiWebRTC`, and the full SDK podspec also depends on `Giphy`.
+CocoaPods installs these dependencies from CocoaPods Trunk.
+For SDK `13.4.0`, the versions that the SDK needs (`JitsiWebRTC` `155.0.1`, `Giphy` `2.2.16`) are on Trunk.
+
 To upgrade, change the version in the URL and run `pod install`.
 `pod update` does not find new releases.
 
@@ -169,7 +173,14 @@ After successfully building Jitsi Meet SDK for iOS, the resulting XCFramework(s)
 
 If you are embedding the Framework directly into your project you'll also need to add the generated `hermesvm.xcframework`.
 
-NOTE: Your app will need to depend on WebRTC from [jitsi/webrtc](https://github.com/jitsi/webrtc): the `WebRTC` Swift package product, or the `JitsiWebRTC` CocoaPod.
+NOTE: Your app also needs WebRTC from [jitsi/webrtc](https://github.com/jitsi/webrtc), in the version that the SDK needs (for SDK `13.4.0`: `155.0.1`).
+Use one of these:
+
+- The `WebRTC` product of the `jitsi/webrtc` Swift package.
+- The `JitsiWebRTC` CocoaPod.
+- `WebRTC.xcframework.zip` from the [jitsi/webrtc releases](https://github.com/jitsi/webrtc/releases).
+
+The full SDK also needs Giphy (`2.2.16` for SDK `13.4.0`).
 
 ## API
 

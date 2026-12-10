@@ -276,6 +276,48 @@ Closes the chat dialog.
 
 Retrieves the participants information in the completionHandler sent as parameter.
 
+#### setClosedCaptionsEnabled
+
+Turns the closed captions (subtitles) on or off, according to the `enabled` parameter.
+
+#### toggleCamera
+
+Switches the local camera between the front camera and the back camera.
+
+#### showNotification
+
+Shows a notification in the meeting. The parameters are:
+
+- `appearance`: one of `normal`, `success`, `warning` or `error`.
+- `description`: the text of the notification.
+- `timeout`: one of `short`, `medium`, `long`, `extra_long` or `sticky`. A `sticky` notification does not close automatically.
+- `title`: the title of the notification.
+- `uid`: the ID of the notification. Use it with `hideNotification`.
+
+If `appearance` or `timeout` has a different value, the SDK does not show the notification and logs an error.
+
+#### hideNotification
+
+Hides the notification that has the given `uid`.
+
+#### startRecording
+
+Starts a recording or a live stream. Set `mode` to `RecordingModeFile` for a recording, or to `RecordingModeStream` for a live stream.
+The other parameters are `dropboxToken`, `shouldShare`, `rtmpStreamKey`, `rtmpBroadcastID`, `youtubeStreamKey`, `youtubeBroadcastID` and `extraMetadata`.
+Set `transcription` to `YES` to also start the transcription.
+
+#### stopRecording
+
+Stops the recording or the live stream that has the given `mode`. Set `transcription` to `YES` to also stop the transcription.
+
+#### overwriteConfig
+
+Changes the meeting configuration during the meeting. The SDK applies only the config keys that it lets you overwrite.
+
+#### sendCameraFacingModeMessage
+
+Sends a message with the camera `facingMode` to the participant with the participantId `to`, through the data channel.
+
 #### Universal / deep linking
 
 In order to support Universal / deep linking, `JitsiMeet` offers 2 class
@@ -339,6 +381,41 @@ hierarchy. The next `join:` starts a new runtime.
     }];
 }
 ```
+
+#### defaultConferenceOptions
+
+The default options for all conferences. The SDK merges them with the options that you give to `join:`.
+
+#### getInitialConferenceOptions
+
+Returns the conference options from the URL or the user activity that started the app.
+Your app delegate must call `application:didFinishLaunchingWithOptions:` on `JitsiMeet` first.
+
+#### customUrlScheme, universalLinkDomains and conferenceActivityType
+
+- `customUrlScheme`: the custom URL scheme for deep linking.
+- `universalLinkDomains`: the domains for universal linking.
+- `conferenceActivityType`: the `NSUserActivity` type of a conference, for example for SiriKit or Handoff.
+
+#### webRtcLoggingSeverity
+
+Sets the WebRTC log level: `WebRTCLoggingSeverityVerbose`, `WebRTCLoggingSeverityInfo`, `WebRTCLoggingSeverityWarning`, `WebRTCLoggingSeverityError` or `WebRTCLoggingSeverityNone`.
+
+#### rtcAudioDevice
+
+A custom `RTCAudioDevice` implementation for WebRTC audio.
+
+#### registerVideoFrameProcessor:forName:
+
+Registers an object that changes the local camera frames before the SDK sends them, for example to replace the background.
+The object implements the `JitsiVideoFrameProcessor` protocol. The SDK calls it on the camera capture queue for each frame.
+To apply the processor to the front camera, set the `nativeVideoEffect` config to its name, at join or with `overwriteConfig`.
+To stop the effect, set `nativeVideoEffect` to an empty string.
+Register the processor before you join.
+
+#### unregisterVideoFrameProcessorForName:
+
+Removes the processor that has the given name. A processor that is in use keeps running until the track, the camera or the effect changes.
 
 ### JitsiMeetViewDelegate
 
@@ -439,6 +516,15 @@ Called when the chat dialog is opened or closed. `data` contains the following i
 #### readyToClose
 
 Called when the SDK is ready to be closed. No meeting is happening at this point.
+
+#### transcriptionChunkReceived
+
+Called when a transcription chunk is received. `data` contains the following information:
+
+- `messageID`: the ID of the transcription message.
+- `language`: the language of the transcription.
+- `participant`: the participant who spoke.
+- `text`: the transcribed text.
 
 #### customButtonPressed
 

@@ -144,7 +144,7 @@ sudo ufw status verbose
 ```
 
 #### Using SSH
-For more details on using and hardening SSH access, see the corresponding [Debian](https://wiki.debian.org/SSH) or [Ubuntu](https://help.ubuntu.com/community/SSH/OpenSSH/Configuring) documentation.
+For more details on using and hardening SSH access, see the corresponding [Debian](https://wiki.debian.org/SSH) or [Ubuntu](https://documentation.ubuntu.com/server/how-to/security/openssh-server/) documentation.
 
 #### Forward ports via your router
 

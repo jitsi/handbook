@@ -31,7 +31,7 @@ developed you can also sign up for our open beta testing here:
 
 | Android | iOS |
 | :--: | :--: |
-| [Maven repository](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-android-sdk#use-pre-build-sdk-artifactsbinaries) | [GitHub releases](https://github.com/jitsi/jitsi-meet-ios-sdk-releases) (Swift Package Manager or CocoaPods, see the [iOS SDK guide](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-ios-sdk#usage))
+| [Maven repository](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-android-sdk#use-pre-build-sdk-artifactsbinaries) | [GitHub releases](https://github.com/jitsi/jitsi-meet-ios-sdk-releases) (Swift Package Manager, see the [iOS SDK guide](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-ios-sdk#usage))
   </TabItem>
   <TabItem value="desktop" label="Desktop">
 | Windows | macOS | GNU/Linux (AppImage) | GNU/Linux (Deb) |

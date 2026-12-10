@@ -17,19 +17,17 @@ If you want to see how easy integrating the Jitsi Meet SDK into a native applica
 
 ## Usage
 
-There are 3 ways to integrate the SDK into your project:
+There are 2 ways to integrate the SDK into your project:
 
 - Using Swift Package Manager (SwiftPM)
-- Using CocoaPods
 - Building it yourself
 
 The SDK has two variants: the full SDK (`JitsiMeetSDK`) and the Lite SDK (`JitsiMeetSDKLite`).
 Choose only one variant. Do not add both to the same app.
 
 :::important
-CocoaPods Trunk became read-only on December 2, 2026.
-Starting from SDK `13.4.0`, releases are not on CocoaPods Trunk.
-To use `13.4.0` or a newer release, use SwiftPM, or point CocoaPods at the podspec in the release tag.
+Starting December 2, 2026, we do not distribute the iOS SDK with CocoaPods.
+To add the SDK to your app, use SwiftPM, or build the SDK yourself.
 :::
 
 The releases are in the [jitsi-meet-ios-sdk-releases](https://github.com/jitsi/jitsi-meet-ios-sdk-releases) repository.
@@ -79,48 +77,13 @@ SwiftPM also adds the WebRTC dependency of the SDK, and the Giphy dependency for
 Do not use a version range, for example `from: "13.4.0"` or **Up to Next Major Version**.
 Both products come from the same package, and SwiftPM treats a `-lite` tag as a pre-release version.
 So a version range selects only full tags.
-A full tag also has the `JitsiMeetSDKLite` product, but its Lite build can be from the previous release.
-For example, tag `13.4.0` contains the Lite build of `13.3.4`.
-With a version range, `JitsiMeetSDKLite` is then an old build, and SwiftPM shows no error.
-
-### Using CocoaPods
-
-For SDK `13.3.4` and earlier, `pod 'JitsiMeetSDK'` installs the SDK from CocoaPods Trunk.
-
-Starting from SDK `13.4.0`, point the pod at the podspec in the release tag.
-Add the `JitsiMeetSDK` dependency to your existing `Podfile`, or create a new one from this example:
-
-```ruby
-platform :ios, '15.1'
-
-workspace 'JitsiMeetSDKTest.xcworkspace'
-
-target 'JitsiMeetSDKTest' do
-  project 'JitsiMeetSDKTest.xcodeproj'
-
-  pod 'JitsiMeetSDK', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0/JitsiMeetSDK.podspec'
-end
-```
-
-Replace `JitsiMeetSDKTest` with your project and target names.
-Replace `13.4.0` with the release that you want.
-
-For the Lite SDK, use `JitsiMeetSDKLite` and the matching `-lite` tag:
-
-```ruby
-pod 'JitsiMeetSDKLite', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0-lite/JitsiMeetSDKLite.podspec'
-```
-
-The SDK podspec depends on `JitsiWebRTC`, and the full SDK podspec also depends on `Giphy`.
-CocoaPods installs these dependencies from CocoaPods Trunk.
-For SDK `13.4.0`, the versions that the SDK needs (`JitsiWebRTC` `155.0.1`, `Giphy` `2.2.16`) are on Trunk.
-
-To upgrade, change the version in the URL and run `pod install`.
-`pod update` does not find new releases.
+A tag has the current build only for its own variant.
+The build of the other variant in that tag can be from the previous release.
+With a version range, you can get an old build, and SwiftPM shows no error.
 
 ### Project setup
 
-After you add the SDK with SwiftPM or CocoaPods, configure your project.
+After you add the SDK with SwiftPM, configure your project.
 
 Since the SDK requests camera and microphone access, make sure to include the
 required entries for `NSCameraUsageDescription` and `NSMicrophoneUsageDescription`
@@ -177,7 +140,6 @@ NOTE: Your app also needs WebRTC from [jitsi/webrtc](https://github.com/jitsi/we
 Use one of these:
 
 - The `WebRTC` product of the `jitsi/webrtc` Swift package.
-- The `JitsiWebRTC` CocoaPod.
 - `WebRTC.xcframework.zip` from the [jitsi/webrtc releases](https://github.com/jitsi/webrtc/releases).
 
 The full SDK also needs Giphy (`2.2.16` for SDK `13.4.0`).

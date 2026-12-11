@@ -164,6 +164,19 @@ No arguments are required.
 api.executeCommand('toggleChat');
 ```
 
+### openChatTab
+
+Open the meeting side panel on the specified tab. If the panel is already open,
+switch to that tab. Calling the command again leaves the panel open.
+
+The command takes one argument, `tab`, which can be `chat`, `polls`, `captions`,
+or `files`. Unknown tab names and tabs unavailable in the current meeting are
+ignored.
+
+```javascript
+api.executeCommand('openChatTab', 'polls');
+```
+
 ### toggleRaiseHand
 
 Hide or show the raised hand.

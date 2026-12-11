@@ -39,8 +39,8 @@ Always use an exact version, with the tag that matches your variant:
 
 | Product | Tag | Example |
 |---|---|---|
-| `JitsiMeetSDK` | `X.Y.Z` | `13.4.0` |
-| `JitsiMeetSDKLite` | `X.Y.Z-lite` | `13.4.0-lite` |
+| `JitsiMeetSDK` | `X.Y.Z` | `13.4.1` |
+| `JitsiMeetSDKLite` | `X.Y.Z-lite` | `13.4.1-lite` |
 
 In Xcode:
 
@@ -56,7 +56,7 @@ platforms: [
     .iOS("15.1")
 ],
 dependencies: [
-    .package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", exact: "13.4.0")
+    .package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", exact: "13.4.1")
 ],
 targets: [
     .target(
@@ -68,13 +68,13 @@ targets: [
 ]
 ```
 
-For the Lite SDK, use `exact: "13.4.0-lite"` and the `JitsiMeetSDKLite` product.
+For the Lite SDK, use `exact: "13.4.1-lite"` and the `JitsiMeetSDKLite` product.
 
 To upgrade, change the exact version to the new tag.
 
 SwiftPM also adds the WebRTC dependency of the SDK, and the Giphy dependency for the full SDK.
 
-Do not use a version range, for example `from: "13.4.0"` or **Up to Next Major Version**.
+Do not use a version range, for example `from: "13.4.1"` or **Up to Next Major Version**.
 Both products come from the same package, and SwiftPM treats a `-lite` tag as a pre-release version.
 So a version range selects only full tags.
 A tag has the current build only for its own variant.
@@ -136,13 +136,13 @@ After successfully building Jitsi Meet SDK for iOS, the resulting XCFramework(s)
 
 If you are embedding the Framework directly into your project you'll also need to add the generated `hermesvm.xcframework`.
 
-NOTE: Your app also needs WebRTC from [jitsi/webrtc](https://github.com/jitsi/webrtc), in the version that the SDK needs (for SDK `13.4.0`: `155.0.1`).
+NOTE: Your app also needs WebRTC from [jitsi/webrtc](https://github.com/jitsi/webrtc), in the version that the SDK needs (for SDK `13.4.1`: `155.0.1`).
 Use one of these:
 
 - The `WebRTC` product of the `jitsi/webrtc` Swift package.
 - `WebRTC.xcframework.zip` from the [jitsi/webrtc releases](https://github.com/jitsi/webrtc/releases).
 
-The full SDK also needs Giphy (`2.2.16` for SDK `13.4.0`).
+The full SDK also needs Giphy (`2.2.16` for SDK `13.4.1`).
 
 ## API
 

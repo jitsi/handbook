@@ -242,5 +242,5 @@ supported JavaScript features. Also note Jitsi Meet does not support Flipper.
 - [Google Sign-In Integration (For YouTube Live Streaming)](mobile-google-auth.md)
 
 [Android Studio]: https://developer.android.com/studio/index.html
-[debugging]: https://facebook.github.io/react-native/docs/debugging/
-[React Native]: https://facebook.github.io/react-native/
+[debugging]: https://reactnative.dev/docs/debugging
+[React Native]: https://reactnative.dev/

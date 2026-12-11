@@ -5,10 +5,20 @@ title: Flutter SDK
 
 The Jitsi Meet Flutter SDK provides the same user experience as the Jitsi Meet app, in the form of a Flutter plugin so that you can embed and customize Jitsi Meet in your own Flutter app.
 
+## Supported platforms
+
+| Platform | Supported | Notes                             |
+| -------- | --------- | --------------------------------- |
+| Android  | ✅         | Minimum API level is 26           |
+| iOS      | ✅         | Minimum supported version is 15.1 |
+| Web      | ❌         |                                   |
+
+Requires Flutter 3.44.0 or higher.
+
 ## Sample application using the Flutter
 
 If you want to see how easy integrating the Jitsi Meet Flutter SDK into a Flutter application is, take a look at the<br/>
-[sample applications repository](https://github.com/jitsi/jitsi-meet-sdk-samples#flutter).
+[sample applications repository](https://github.com/jitsi/jitsi-meet-sdk-samples/tree/master/flutter).
 
 ## Installation
 
@@ -22,7 +32,7 @@ $ flutter pub add jitsi_meet_flutter_sdk
 The command above will add this to the `pubspec.yaml` file in your project (you can do this manually):
 ```yaml
 dependencies:
-    jitsi_meet_flutter_sdk: ^0.1.7
+    jitsi_meet_flutter_sdk: ^13.4.1
 ```
 
 ### Install 
@@ -77,22 +87,44 @@ The plugin requests camera and microphone access, make sure to include the requi
 <string>The app needs access to your microphone for meetings.</string>
 ```
 
+To keep the meeting running in the background, enable the `audio` and `voip` background modes in the same `Info.plist` file.
+
+```xml
+<key>UIBackgroundModes</key>
+<array>
+    <string>audio</string>
+    <string>voip</string>
+</array>
+```
+
+The screen sharing feature requires a `Broadcast Upload Extension`. To integrate it, see [https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-ios-sdk/#screen-sharing-integration](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-ios-sdk/#screen-sharing-integration).
+
 ### Android
 
-Go to `android/app/build.gradle` and make sure that the `minSdkVersion` is set to at least 24`
+Go to `android/app/build.gradle` and make sure that `compileSdkVersion` is set to at least 35 and `minSdkVersion` is set to at least 26.
 
 ```gradle
 android {
     ...
+    compileSdkVersion 35
     defaultConfig {
         ...
-        minSdkVersion 24
+        minSdkVersion 26
     }
 }
 ```
 
+The native SDK requires Android Gradle Plugin 8.6.0 or higher. Go to `android/settings.gradle` and set the version of the `com.android.application` plugin:
 
-The `application:label` field from the Jitsi Meet Android SDK will conflict with your application's one . Go to `android/app/src/main/AndroidManifest.xml` and add the tools library and `tools:replace="android:label"` to the application tag.
+```gradle
+plugins {
+    ...
+    id "com.android.application" version "8.6.0" apply false
+}
+```
+
+
+The `application:label` field from the Jitsi Meet Android SDK will conflict with the label of your application. Go to `android/app/src/main/AndroidManifest.xml` and add the tools library and `tools:replace="android:label"` to the application tag.
 
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" 
@@ -106,6 +138,11 @@ The `application:label` field from the Jitsi Meet Android SDK will conflict with
     </application>
 </manifest>
 ```
+
+#### Using ProGuard
+
+If you are using ProGuard (common on Release builds) make sure you add [these rules](https://github.com/jitsi/jitsi-meet/blob/master/android/app/proguard-rules.pro) to your rules file.
+
 ## Using the API
 
 ### JitsiMeet
@@ -134,9 +171,9 @@ The `JitsiMeet` class is the entry point for the SDK. It is used to launch the m
     Sets the state of the localParticipant video muted according to the `muted` parameter.
 
 6. #### sendEndpointTextMessage(`{String? to, required String message}`)
-    Sends a message via the data channel to one particular participant or all of them. If the `to` param is empty, the message will be sent to all the participants in the conference.
+    Sends a message via the data channel to one particular participant or to all of them. If the `to` param is empty, the message will be sent to all the participants in the conference.
 
-    To get the participantId, the `participantsJoined` event should be listened for, which has as a parameter the `participantId` and this should be stored somehow.
+    To get the participantId, listen for the `participantJoined` event and store its `participantId` parameter.
 
 7. #### toggleScreenShare(bool enabled)
     Sets the state of the localParticipant screen sharing according to the `enabled` parameter.
@@ -147,9 +184,9 @@ The `JitsiMeet` class is the entry point for the SDK. It is used to launch the m
 
 9. #### sendChatMessage(`{String? to, required String message}`)
 
-    Sends a chat message to one particular participant or all of them. If the `to` param is empty, the message will be sent to all the participants in the conference.
+    Sends a chat message to one particular participant or to all of them. If the `to` param is empty, the message will be sent to all the participants in the conference.
 
-    To get the participantId, the `participantsJoined` event should be listened for, which has as a parameter the `participantId` and this should be stored somehow.
+    To get the participantId, listen for the `participantJoined` event and store its `participantId` parameter.
 
 10. #### closeChat()
 
@@ -157,8 +194,11 @@ The `JitsiMeet` class is the entry point for the SDK. It is used to launch the m
 
 11. #### retrieveParticipantsInfo()
 
-    Sends an event that will trigger the `participantsInfoRetrieved` event which will contain participants' information
+    Sends an event that will trigger the `participantsInfoRetrieved` event which will contain participants' information.
 
+12. #### enterPiP()
+
+    Enters Picture-in-Picture mode.
 
 ### JitsiMeetConferenceOptions
 
@@ -176,7 +216,7 @@ var options = JitsiMeetConferenceOptions(
         "subject" : "Jitsi with Flutter",
       },
       featureFlags: {
-        "unsaferoomwarning.enabled": false
+        FeatureFlags.unsafeRoomWarningEnabled: false,
       },
       userInfo: JitsiMeetUserInfo(
           displayName: "Flutter user",
@@ -185,39 +225,42 @@ var options = JitsiMeetConferenceOptions(
     );
 ```
 
-- All the values that can be added to the `configOverrides` can be found [here](https://github.com/jitsi/jitsi-meet/blob/master/config.js).
+- `serverURL` : the server where the conference takes place. If not set, the native SDK default is used (`https://meet.jit.si`).
+- `room` : the room name. This is the only required option.
+- `token` : a JWT token used for authentication.
+- `configOverrides` : all the values that can be added can be found [here](https://github.com/jitsi/jitsi-meet/blob/master/config.js).
+- `featureFlags` : use the constants from the `FeatureFlags` class, or any value from [here](https://github.com/jitsi/jitsi-meet/blob/master/react/features/base/flags/constants.ts). For video resolution values, use `FeatureFlagVideoResolutions`.
+- `userInfo` : information about the local user. It is used in absence of a token.
 
-- All the values that can be added to the `featureFlags` can be found [here](https://github.com/jitsi/jitsi-meet/blob/master/react/features/base/flags/constants.ts).
+Keep `FeatureFlags.welcomePageEnabled` set to `false` (the default). If it is enabled, hanging up shows the Jitsi welcome page instead of closing the meeting screen, and `readyToClose` is not called.
 
-#### JitsiMeetUserInfo(`{String displayName, String email, String avatar}`)
-
-The constructor for the JitsiMeetUserInfo.
-
+- #### JitsiMeetUserInfo(`{String displayName, String email, String avatar}`)
+    The constructor for the JitsiMeetUserInfo. 
 P.S. the avatar should be an url.
 
 ### JitsiMeetEventListener
 
 This class intends to be used as a listener for events that come from the native sdks. It will receive as arguments the event handlers
 
-#### conferenceJoined(String url)
+1. #### conferenceJoined(String url)
 
     Called when a conference was joined.
     - `url` : the conference URL
 
-#### conferenceTerminated(String url, Object? error)
+2. #### conferenceTerminated(String url, Object? error)
 
     Called when the active conference ends, be it because of user choice or because of a failure.
 
     - `url` : the conference URL
     - `error` : missing if the conference finished gracefully, otherwise contains the error message
 
-#### conferenceWillJoin(String url)
+3. #### conferenceWillJoin(String url)
 
     Called before a conference is joined.
 
     - url: the conference URL
 
-#### participantJoined(String? email, String? name, String? role, String? participantId) 
+4. #### participantJoined(String? email, String? name, String? role, String? participantId) 
 
     Called when a participant has joined the conference.
 
@@ -226,39 +269,39 @@ This class intends to be used as a listener for events that come from the native
     - `role` : the role of the participant.
     - `participantId` : the id of the participant.
 
-#### participantLeft(String? participantId)
+5. #### participantLeft(String? participantId)
 
     Called when a participant has left the conference.
 
     - `participantId` : the id of the participant that left.
 
-#### audioMutedChanged(bool muted)
+6. #### audioMutedChanged(bool muted)
 
     Called when the local participant's audio is muted or unmuted. 
 
     - `muted` : a boolean indicating whether the audio is muted or not.
 
-#### videoMutedChanged(bool muted)
+7. #### videoMutedChanged(bool muted)
 
     Called when the local participant's video is muted or unmuted. 
 
     - `muted` : a boolean indicating whether the video is muted or not.
 
-#### endpointTextMessageReceived(String senderId, String message)
+8. #### endpointTextMessageReceived(String senderId, String message)
 
     Called when an endpoint text message is received.
 
     - `senderId` : the participantId of the sender
     - `message` : the content.
 
-#### screenShareToggled(String participantId, bool sharing)
+9. #### screenShareToggled(String participantId, bool sharing)
 
-    Called when a participant starts or stops sharing his screen.
+    Called when a participant starts or stops sharing their screen.
 
     - `participantId` : the id of the participant
     - `sharing` : the state of screen share
 
-#### chatMessageReceived(String senderId, String message, bool isPrivate, String? timestamp)
+10. #### chatMessageReceived(String senderId, String message, bool isPrivate, String? timestamp)
 
     Called when a chat text message is received.
 
@@ -267,26 +310,24 @@ This class intends to be used as a listener for events that come from the native
     - `isPrivate` : true if the message is private, false otherwise.
     - `timestamp` : the (optional) timestamp of the message.
 
-#### chatToggled(bool isOpen)
+11. #### chatToggled(bool isOpen)
 
     Called when the chat dialog is opened or closed.
 
     - `isOpen` : true if the chat dialog is open, false otherwise.
 
-#### participantsInfoRetrieved(String participantsInfo)
+12. #### participantsInfoRetrieved(String participantsInfo)
     Called when the `retrieveParticipantsInfo` action is called
 
     - `participantsInfo` : a list of participants' information as a string.
 
-#### readyToClose()
+13. #### readyToClose()
     Called when the SDK is ready to be closed. No meeting is happening at this point.
 
-#### customButtonPressed()
-    Called when a custom button is pressed.
+14. #### customButtonPressed(String buttonId)
+    Called when a custom button is pressed. Custom buttons are added with the `customToolbarButtons` config override.
 
-    - `id` : the ID of the button.
-    - `text` : the label of the button.
-
+    - `buttonId` : the ID of the button that was pressed.
 
 #### Example of listener:
 
@@ -304,10 +345,10 @@ var listener = JitsiMeetEventListener(
         participants.add(participantId!);
       },
 
-      chatMessageReceived: (senderId, message, isPrivate) {
+      chatMessageReceived: (senderId, message, isPrivate, timestamp) {
         debugPrint(
           "chatMessageReceived: senderId: $senderId, message: $message, "
-              "isPrivate: $isPrivate",
+              "isPrivate: $isPrivate, timestamp: $timestamp",
         );
       },
 

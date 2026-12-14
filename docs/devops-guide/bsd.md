@@ -20,7 +20,7 @@ NetBSD provides individual ports for [Jitsi Videobridge](https://pkgsrc.se/chat/
 
 ## OpenBSD
 
-OpenBSD provides ports for [Jitsi](https://cvsweb.openbsd.org/ports/meta/jitsi/), along with a pkg-readme which details how to configure Jitsi for a single host install, located at [/usr/local/share/docs/pkg-readme/jitsi](https://cvsweb.openbsd.org/ports/meta/jitsi/pkg/).
+OpenBSD provides ports for [Jitsi](https://cvsweb.openbsd.org/ports/meta/jitsi/), along with a pkg-readme which details how to configure Jitsi for a single host install, located at [/usr/local/share/doc/pkg-readmes/jitsi](https://cvsweb.openbsd.org/ports/meta/jitsi/pkg/README).
 
 The meta port can be installed by the command `pkg_add jitsi`, which pulls in the individual ports, Jitsi Videobridge, Jicofo and Jitsi Meet Web UI, along with prosody, Jitsi prosody plugins and other required dependencies.
 

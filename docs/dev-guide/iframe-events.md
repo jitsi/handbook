@@ -318,14 +318,16 @@ The listener receives an object with the following structure:
 
 ### chatUpdated
 
-Provides event notifications about chat state being updated.
+Fires when the chat state changes, including when the side panel is opened,
+closed, or switched to another tab.
 
 The listener receives an object with the following structure:
 
 ```javascript
 {
-    isOpen: boolean, // Whether the chat panel is open or not
-    unreadCount: number // The unread messages counter
+    isOpen: boolean, // Whether the side panel is open
+    unreadCount: number, // The unread chat messages counter
+    tab: 'chat' | 'polls' | 'captions' | 'files' | null // null when no tab is visible
 }
 ```
 

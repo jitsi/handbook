@@ -164,6 +164,27 @@ No arguments are required.
 api.executeCommand('toggleChat');
 ```
 
+### openChatTab
+
+Open the meeting side panel on the specified tab. If the panel is already open,
+switch to that tab. Calling the command again leaves the panel open.
+
+The command takes one argument, `tab`, which can be `chat`, `polls`, `captions`,
+or `files`. Unknown tab names and tabs unavailable in the current meeting are
+ignored. A tab is available only when its feature is enabled:
+
+* `chat` - unless `disableChat` is set.
+* `polls` - unless `disablePolls` is set.
+* `captions` - when [`transcription`](dev-guide-configuration#transcription) is
+  enabled, outside breakout rooms, and only while subtitles are not shown on
+  the stage.
+* `files` - when file sharing is configured on the deployment, outside breakout
+  rooms.
+
+```javascript
+api.executeCommand('openChatTab', 'polls');
+```
+
 ### toggleRaiseHand
 
 Hide or show the raised hand.

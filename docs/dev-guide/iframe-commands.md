@@ -572,7 +572,7 @@ This command requires two arguments: `enable` - whether to enable it or not, and
 ```javascript
 api.executeCommand('toggleModeration',
     enable: Boolean,
-    mediaType: String // can be 'audio' (default) or 'video'
+    mediaType: String // can be 'audio' (default), 'video' or 'desktop'
 );
 ```
 
@@ -597,6 +597,16 @@ api.executeCommand('approveVideo',
 );
 ```
 
+### approveDesktop
+
+If screen sharing moderation is on it approves the participant with the given ID for screen sharing.
+
+```javascript
+api.executeCommand('approveDesktop',
+    participantId: String
+);
+```
+
 ### rejectParticipant
 
 Rejects the participant with the given ID from moderation of the given media type.
@@ -604,7 +614,7 @@ Rejects the participant with the given ID from moderation of the given media typ
 ```javascript
 api.executeCommand('rejectParticipant',
     participantId: String,
-    mediaType: String // can be 'audio' (default) or 'video'
+    mediaType: String // can be 'audio' (default), 'video' or 'desktop'
 );
 ```
 

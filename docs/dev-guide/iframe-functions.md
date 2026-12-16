@@ -532,7 +532,7 @@ const isVisitor = api.isVisitor();
 
 Returns a Promise which resolves to the current moderation state of the given media type.
 
-`mediaType` can be either `audio` (default) or `video`.
+`mediaType` can be `audio` (default), `video` or `desktop`.
 
 ```javascript
 api.isModerationOn(mediaType).then(isModerationOn => {
@@ -554,7 +554,7 @@ api.isP2pActive().then(isP2p => {
 
 Returns a Promise which resolves to the current force mute state of the given participant for the given media type.
 
-`mediaType` can be either `audio` (default) or `video`.
+`mediaType` can be `audio` (default), `video` or `desktop`.
 
 Force muted - moderation is on and participant is not allowed to unmute the given media type.
 

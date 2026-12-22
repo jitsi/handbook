@@ -49,17 +49,25 @@ Component "conference.jitsi.example.com" "muc"
     }
 ```
 
-### allow_empty_token
+### allow_empty_token and enable_domain_verification
 
-Add `allow_empty_token` into `VirtualHost`:
+Add `allow_empty_token` and `enable_domain_verification` into `VirtualHost`:
 
 ```
 VirtualHost "jitsi.example.com"
     authentication = "token"
     app_id="myappid"
     app_secret="myappsecret"
-    allow_empty_token = true
+    allow_empty_token = false
+    enable_domain_verification = false
 ```
+
+- `allow_empty_token = false` lets only users with a valid token connect to this
+  domain. Users without a token connect to the guest domain, which is added
+  [below](#enable-anonymous-login-for-guests).
+- `enable_domain_verification = false` lets the guests, who have no token, join
+  the rooms. The room in a token is still checked, but the domain in its `sub`
+  claim is not.
 
 ### persistent_lobby
 
@@ -90,6 +98,14 @@ Component "conference.jitsi.example.com" "muc"
         "muc_wait_for_host";
     }
 ```
+
+:::warning
+`muc_wait_for_host` counts every user of the main domain (`jitsi.example.com`)
+as a host. A host does not wait in the lobby and becomes a moderator. Do not use
+this module when the main domain accepts users who are not authenticated, that
+is with `allow_empty_token = true` or with anonymous authentication. Send these
+users to the guest domain.
+:::
 
 ### Enable anonymous login for guests
 

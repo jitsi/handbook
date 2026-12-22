@@ -49,9 +49,9 @@ Component "conference.jitsi.example.com" "muc"
     }
 ```
 
-### allow_empty_token and enable_domain_verification
+### allow_empty_token and asap_require_room_claim
 
-Add `allow_empty_token` and `enable_domain_verification` into `VirtualHost`:
+Add `allow_empty_token` and `asap_require_room_claim` into `VirtualHost`:
 
 ```
 VirtualHost "jitsi.example.com"
@@ -59,15 +59,16 @@ VirtualHost "jitsi.example.com"
     app_id="myappid"
     app_secret="myappsecret"
     allow_empty_token = false
-    enable_domain_verification = false
+    asap_require_room_claim = false
 ```
 
 - `allow_empty_token = false` lets only users with a valid token connect to this
   domain. Users without a token connect to the guest domain, which is added
   [below](#enable-anonymous-login-for-guests).
-- `enable_domain_verification = false` lets the guests, who have no token, join
-  the rooms. The room in a token is still checked, but the domain in its `sub`
-  claim is not.
+- `asap_require_room_claim = false` lets the guests, who have no token, join the
+  rooms. The `room` and `sub` claims of a token are still checked. A token
+  without a `room` claim is valid for all rooms, so set this claim in the tokens
+  that you create.
 
 ### persistent_lobby
 

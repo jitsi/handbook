@@ -676,7 +676,7 @@ Variable | Description | Example
 `JWT_ACCEPTED_ISSUERS` | (Optional) Set asap_accepted_issuers as a comma separated list | my_web_client,my_app_client
 `JWT_ACCEPTED_AUDIENCES` | (Optional) Set asap_accepted_audiences as a comma separated list | my_server1,my_server2
 `JWT_ASAP_KEYSERVER` | (Optional) Set asap_keyserver to a url where public keys can be found | https://example.com/asap>
-`JWT_ALLOW_EMPTY` | (Optional) Allow anonymous users with no JWT while validating JWTs when provided. Do not enable it together with the `muc_wait_for_host` module, which counts every user of the main domain as a host. Use `ENABLE_GUESTS` for users with no JWT | 0
+`JWT_ALLOW_EMPTY` | (Optional) Allow anonymous users with no JWT while validating JWTs when provided. Do not enable it when `XMPP_MUC_MODULES` contains `muc_wait_for_host`: this module counts every user of the main domain as a host. Use `ENABLE_GUESTS` for users with no JWT | 0
 `JWT_AUTH_TYPE` | (Optional) Controls which module is used for processing incoming JWTs | token
 `JWT_TOKEN_AUTH_MODULE` | (Optional) Controls which module is used for validating JWTs | token_verification
 
@@ -727,7 +727,7 @@ Variable | Description | Example
 `MATRIX_LOBBY_BYPASS` | (optional) Allow Matrix room members to bypass Jitsi lobby check. | 1
 `JWT_APP_ID` | Application identifier | my_jitsi_app_id
 `JWT_APP_SECRET` | Application secret known only to your token | my_jitsi_app_secret
-`JWT_ALLOW_EMPTY` | (Optional) Allow anonymous users with no JWT while validating JWTs when provided. Do not enable it together with the `muc_wait_for_host` module, which counts every user of the main domain as a host. Use `ENABLE_GUESTS` for users with no JWT | 0
+`JWT_ALLOW_EMPTY` | (Optional) Allow anonymous users with no JWT while validating JWTs when provided. Do not enable it when `XMPP_MUC_MODULES` contains `muc_wait_for_host`: this module counts every user of the main domain as a host. Use `ENABLE_GUESTS` for users with no JWT | 0
 
 #### External authentication
 

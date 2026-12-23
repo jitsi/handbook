@@ -768,11 +768,16 @@ The listener receives an object with the following structure:
 
 Provides event notifications that fire when the local user has left the video conference.
 
+The `breakoutRoom` and `visitor` flags describe the conference being left. During a visitor promotion, `videoConferenceLeft` reports `visitor: true` and `willRejoin: true`, and the subsequent [`videoConferenceJoined`](#videoconferencejoined) event reports `visitor: false`. During a demotion, the `visitor` values are reversed.
+
 The listener receives an object with the following structure:
 
 ```javascript
 {
-    roomName: string // the room name of the conference
+    roomName: string, // the room name of the conference
+    breakoutRoom: boolean, // whether the room being left is a breakout room
+    visitor: boolean, // whether the local user was a visitor in that room
+    willRejoin: boolean // true for a redirect or breakout room switch, false for a regular hangup
 }
 ```
 

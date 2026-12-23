@@ -66,9 +66,9 @@ VirtualHost "jitsi.example.com"
   domain. Users without a token connect to the guest domain, which is added
   [below](#enable-anonymous-login-for-guests).
 - `asap_require_room_claim = false` lets the guests, who have no token, join the
-  rooms. The `room` and `sub` claims of a token are still checked. A token
-  without a `room` claim is valid for all rooms, so set this claim in the tokens
-  that you create.
+  rooms. The `room` and `sub` claims are still checked for a token that has a
+  `room` claim. A token without a `room` claim skips both checks and is valid for
+  all rooms, so always set this claim in the tokens that you create.
 
 ### persistent_lobby
 

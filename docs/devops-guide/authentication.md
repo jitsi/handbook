@@ -180,13 +180,20 @@ VirtualHost "jitsi.example.com"
         ...
     }
 
-Component "conference.jitsi.example.com" "muc"`
+Component "conference.jitsi.example.com" "muc"
     modules_enabled = {
         ...
         "muc_wait_for_host";
         ...
     }
 ```
+
+:::warning
+`muc_wait_for_host` counts every user of the main domain (`jitsi.example.com`)
+as a host. A host does not wait in the lobby and becomes a moderator. Keep
+`allow_empty_token = false` on the main domain, so that users who are not
+authenticated can connect only to the guest domain.
+:::
 
 ## Jitsi Meet configuration
 

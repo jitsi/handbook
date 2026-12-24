@@ -49,17 +49,26 @@ Component "conference.jitsi.example.com" "muc"
     }
 ```
 
-### allow_empty_token
+### allow_empty_token and asap_require_room_claim
 
-Add `allow_empty_token` into `VirtualHost`:
+Add `allow_empty_token` and `asap_require_room_claim` into `VirtualHost`:
 
 ```
 VirtualHost "jitsi.example.com"
     authentication = "token"
     app_id="myappid"
     app_secret="myappsecret"
-    allow_empty_token = true
+    allow_empty_token = false
+    asap_require_room_claim = false
 ```
+
+- `allow_empty_token = false` lets only users with a valid token connect to this
+  domain. Users without a token connect to the guest domain, which is added
+  [below](#enable-anonymous-login-for-guests).
+- `asap_require_room_claim = false` lets the guests, who have no token, join the
+  rooms. The `room` and `sub` claims are still checked for a token that has a
+  `room` claim. A token without a `room` claim skips both checks and is valid for
+  all rooms, so always set this claim in the tokens that you create.
 
 ### persistent_lobby
 
@@ -90,6 +99,14 @@ Component "conference.jitsi.example.com" "muc"
         "muc_wait_for_host";
     }
 ```
+
+:::warning
+`muc_wait_for_host` counts every user of the main domain (`jitsi.example.com`)
+as a host. A host does not wait in the lobby and becomes a moderator. Do not use
+this module when the main domain accepts users who are not authenticated, that
+is with `allow_empty_token = true` or with anonymous authentication. Send these
+users to the guest domain.
+:::
 
 ### Enable anonymous login for guests
 

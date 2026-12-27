@@ -17,14 +17,16 @@ You can also execute multiple commands using the **`executeCommands`** method:
 api.executeCommands(commands);
 ```
 
-The **`commands`** parameter is an object with the names of the commands as keys and the arguments for the commands as values:
+The **`commands`** parameter is an object with the names of the commands as keys. Each value is the single argument of its command:
 
 ```javascript
 api.executeCommands({
-    displayName: [ 'nickname' ],
-    toggleAudio: []
+    displayName: 'nickname',
+    toggleAudio: undefined
 });
 ```
+
+A command with more than one argument, like `sendChatMessage` with a recipient, cannot be sent through **`executeCommands`**. Use **`executeCommand`** for those.
 
 The following commands are supported:
 

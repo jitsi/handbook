@@ -167,7 +167,7 @@ To get started:
   JitsiMeetConferenceOptions *options = [JitsiMeetConferenceOptions fromBuilder:^(JitsiMeetConferenceOptionsBuilder *builder) {
       builder.serverURL = [NSURL URLWithString:@"https://meet.jit.si"];
       builder.room = @"test123";
-      builder.audioOnly = YES;
+      builder.lowBandwidthMode = YES;
   }];
 
   [jitsiMeetView join:options];
@@ -191,7 +191,7 @@ Joins the conference specified by the given options.
   JitsiMeetConferenceOptions *options = [JitsiMeetConferenceOptions fromBuilder:^(JitsiMeetConferenceOptionsBuilder *builder) {
       builder.serverURL = [NSURL URLWithString:@"https://meet.jit.si"];
       builder.room = @"test123testing";
-      builder.audioOnly = NO;
+      builder.lowBandwidthMode = NO;
       builder.audioMuted = NO;
       builder.videoMuted = NO;
       builder.welcomePageEnabled = NO;

@@ -818,12 +818,12 @@ api.executeCommand('setBlurredBackground',
 );
 ```
 
-### setAudioOnly
+### setLowBandwidthMode
 
-Enables or disables the audio only mode.
+Enables or disables the low bandwidth mode.
 
 ```javascript
-api.executeCommand('setAudioOnly',
+api.executeCommand('setLowBandwidthMode',
     enable: boolean // Required. true for enable and false for disable 
 );
 ```

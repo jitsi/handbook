@@ -366,16 +366,16 @@ Default: **unset**
 startAudioMuted: 10
 ```
 
-### startAudioOnly
+### startLowBandwidthMode
 
 type: `Boolean`
 
-Start the conference in audio only mode (no video is being received nor sent).
+Start the conference in low bandwidth mode (no video is being received nor sent).
 
 Default: **unset**
 
 ```javascript
-startAudioOnly: false
+startLowBandwidthMode: false
 ```
 
 ### startSilent

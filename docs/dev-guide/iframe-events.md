@@ -965,15 +965,15 @@ The listener receives an object with the following structure:
 ```
 
 
-### audioOnlyChanged
+### lowBandwidthModeChanged
 
-Provides event notifications about changes to the audio only mode status.
+Provides event notifications about changes to the low bandwidth mode status.
 
 The listener receives an object with the following structure:
 
 ```javascript
 {
-    audioOnlyChanged: boolean // whether the audio only is enabled or disabled.
+    enabled: boolean // whether the low bandwidth mode is enabled or disabled.
 }
 ```
 

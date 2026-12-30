@@ -825,6 +825,24 @@ Variable | Description | Default value
 `TURNS_PORT` | TURN server port (TLS transport) | 443
 `TURN_TLL`| TURN max allocation duration (sec) | 86400
 
+### Separate Prosody for the JVB brewery
+
+The JVB brewery is the internal room where Jicofo finds the JVBs and their
+status. By default it is on the main Prosody, which also serves the
+participants. Prosody uses a single CPU core. When it is busy, for example
+because many people join at the same time, the JVB health checks are delayed and
+Jicofo may stop using healthy JVBs.
+
+On large deployments, you can host the JVB brewery on its own Prosody. Run
+Docker Compose with the additional config file `prosody-brewery.yml`:
+
+```bash
+docker compose -f docker-compose.yml -f prosody-brewery.yml up -d
+```
+
+No additional configuration is needed. This requires a release newer than
+`stable-11653`.
+
 ### Advanced configuration
 
 These configuration options are already set and generally don't need to be changed.
